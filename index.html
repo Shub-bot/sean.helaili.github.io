@@ -151,6 +151,12 @@
     nav { gap: 0 14px; }
     .skills-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 12px; }
   }
+  .hero .cta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .hero .cta a, .hero .cta a.plain { background: none; border: 0; padding: 0; border-radius: 0; color: var(--accent); }
+  .hero .cta a.email { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .hero .cta .links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .hero .cta .links a { font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--line); min-height: 36px; align-items: center; display: inline-flex; }
+  .hero .cta .links a:hover { border-bottom-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -162,7 +168,7 @@
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
       <a href="#cv">CV</a>
-      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -171,10 +177,14 @@
 
   <div class="hero">
     <h1>I build data tools that people actually use.</h1>
-    <p class="sub">Statistics and Economics senior at UNC Chapel Hill, graduating May 2027. I like the technical work, and I like the part where you sit with the person who needs it even more. Looking for solutions engineering and client-facing technical roles.</p>
+    <p class="sub">Statistics and Economics senior at UNC Chapel Hill, graduating May 2027. I enjoy the technical work, but what I like most is working with the people who will use it. Looking for solutions engineering and client-facing technical roles.</p>
     <div class="cta">
-      <a href="mailto:sean.helaili@gmail.com">Get in touch</a>
-      <a class="plain" href="#projects">See my work</a>
+      <a class="email" href="mailto:helai@unc.edu">helai@unc.edu</a>
+      <span class="links">
+        <a href="Sean_Helaili_Resume.pdf">Resume (PDF)</a>
+        <a href="#projects">Projects ↓</a>
+        <a href="https://www.linkedin.com/in/sean-helaili">LinkedIn ↗</a>
+      </span>
     </div>
   </div>
 
@@ -182,21 +192,22 @@
     <h2 id="projects-heading">Projects</h2>
     <article class="item">
       <h3>W.I.S.D.O.M.</h3>
-      <div class="meta">Team project · 1st place, 2026 UNC Undergraduate Alpha Competition</div>
-      <p>Our team tested whether trading behavior on Polymarket could inform a rules-based long/short strategy for U.S. equities. We built a signal from the gap in sentiment between traders with stronger and weaker track records.</p>
-      <a class="item-link" href="https://www.hsalkever.work/post/w-i-s-d-o-m-wallets-indicate-someone-did-our-market-research">Read the W.I.S.D.O.M. write-up <span aria-hidden="true">↗</span></a>
+      <div class="meta">Competition project · 1st place, 2026 UNC Undergraduate Alpha Competition</div>
+      <p>Our team tested whether trading behavior on Polymarket could inform a rules-based long/short strategy for U.S. equities. We built a signal from the gap in sentiment between traders with stronger and weaker track records. In backtesting it returned +15.4% cumulative versus +10% for SPY, with near-zero market correlation and a 1.68 Sharpe ratio.</p>
+      <a class="item-link" href="wisdom-writeup.pdf">Read the W.I.S.D.O.M. write-up (PDF)</a>
     </article>
     <article class="item">
       <h3>Predicting the ACC point spread</h3>
-      <div class="meta">Sports analytics · 2026</div>
+      <div class="meta">Competition project · Sports analytics · 2026</div>
       <p>I used ordinary least squares to estimate ACC basketball scoring margins and quantile regression to put a range around each forecast. In historical testing, the point estimates missed by 10.39 points on average, and the intervals covered 74.32% of outcomes.</p>
       <a class="item-link" href="acc-basketball-prediction.pdf">Read the ACC project report (PDF)</a>
+      <a class="item-link" href="https://github.com/Shub-bot/acc-spread-prediction">View the code on GitHub <span aria-hidden="true">↗</span></a>
     </article>
     <article class="item">
       <h3>Using Lévy area to forecast U.S. gasoline prices</h3>
-      <div class="meta">Team project · 2025</div>
-      <p>We used Lévy area to identify market indicators that tended to move ahead of gasoline prices, then used those indicators in a regression to forecast month-end prices.</p>
-      <a class="item-link" href="https://www.hsalkever.work/post/using-l%C3%A9vy-area-to-develop-a-model-for-u-s-motor-gasoline-prices">Read the gasoline forecast write-up <span aria-hidden="true">↗</span></a>
+      <div class="meta">Kalshi x Velocity Labs Competition · 1st place · 2025</div>
+      <p>We used Lévy area to identify market indicators that tended to move ahead of gasoline prices, then used those indicators in a regression to forecast month-end prices (R² of 0.907).</p>
+      <a class="item-link" href="gasoline-forecast-kalshi.pdf">Read the gasoline forecast write-up (PDF)</a>
     </article>
   </section>
 
@@ -207,7 +218,7 @@
       <div class="meta">Sean Helaili, Ethan D. Watson, and Donovan Woods</div>
       <div class="meta"><cite>Global Finance Journal</cite>, vol. 70, article 101268 · Elsevier, 2026</div>
       <p>We studied how often U.S. stock trades execute at prices worse than the best displayed quote. In data covering more than 1,500 firms from 2019 to 2022, trade-throughs averaged 4.0% for firms outside the S&amp;P 500 versus 2.4% for S&amp;P 500 firms.</p>
-      <a class="item-link" href="https://ideas.repec.org/a/eee/glofin/v70y2026ics1044028326000360.html">Read the abstract and citation <span aria-hidden="true">↗</span></a>
+      <a class="item-link" href="https://ideas.repec.org/a/eee/glofin/v70y2026ics1044028326000360.html">Read the abstract <span aria-hidden="true">↗</span></a>
     </article>
   </section>
 
@@ -219,43 +230,59 @@
       <div class="meta">Expected May 2027</div>
       <p>B.S. in Statistics and Analytics · B.A. in Economics</p>
     </div>
+    <div class="item">
+      <h4>University of North Carolina Wilmington, Honors College</h4>
+      <div class="meta">Transferred to UNC Chapel Hill</div>
+      <p>B.S. in Mathematics, Applied concentration</p>
+    </div>
+
     <h3 class="cv-label">Experience</h3>
 
     <div class="job">
       <div class="role-line">
         <h4>Data Engineer Intern</h4>
-        <span class="when">Summer 2026</span>
+        <span class="when">June – August 2026</span>
       </div>
-      <div class="org">Wolfe Research</div>
+      <div class="org">Wolfe Research · New York, NY</div>
       <ul>
-        <li>Built the compliance archiving platform for the firm's Claude Enterprise rollout on Azure, so Compliance can review every AI conversation.</li>
-        <li>Developed ETL pipelines and automated recurring data workflows for research analysts, replacing manual processes and delivering outputs through dashboards.</li>
+        <li>Engineered an Azure archiving platform for Wolfe Research's 300-employee Claude Enterprise rollout, giving Compliance access to every conversation for recordkeeping at a projected volume of 6,000 chats per workday (~1.5 million per year).</li>
+        <li>Automated data collection and cleaning for research dashboards with 20 ETL pipelines built in Azure Data Factory, using Python and SQL to ingest and transform CSV and JSON from third-party providers and websites into Azure Blob Storage, saving an estimated 30 analyst-hours per week.</li>
+        <li>Designed the architecture for a company-wide MCP server that lets all 300 employees query internal data and retrieve AI-generated insights in natural language, with per-team data scopes so research analysts, capital markets, and sales each see only their own team's data.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="role-line">
+        <h4>Financial Researcher</h4>
+        <span class="when">January 2024 – April 2026</span>
+      </div>
+      <div class="org">Academic research · Wilmington, NC</div>
+      <ul>
+        <li>Co-authored <cite>Beyond best price: Uncovering trade-throughs in fragmented markets</cite>, published in <cite>Global Finance Journal</cite> (2026), comparing on-exchange and off-exchange execution quality for retail and institutional investors.</li>
+        <li>Collected and cleaned large datasets from Rule 605 reports and TAQ data and analyzed them in Python. Presented the findings at the Economic Scholars Program conference hosted by the Federal Reserve Bank of Cleveland.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="role-line">
         <h4>Accounting Intern</h4>
+        <span class="when">June – July 2025</span>
       </div>
-      <div class="org">McKenna &amp; Franck CPAs</div>
-      <p class="desc">Client-facing accounting work: preparing filings, working with small-business clients directly.</p>
+      <div class="org">McKenna &amp; Franck CPAs · Saratoga, NY</div>
+      <ul>
+        <li>Analyzed clients' income statements, balance sheets, and cash flow statements year over year, and presented the findings to clients to support their decisions.</li>
+        <li>Built automated reporting tools in Excel and QuickBooks to streamline data handling and improve accuracy.</li>
+      </ul>
     </div>
-    <h3 class="cv-label">Research presentation</h3>
-    <div class="item">
-      <h4>Federal Reserve Bank of Cleveland</h4>
-    </div>
+
     <h3 class="cv-label">Skills</h3>
     <div class="skills-grid">
-      <div class="k">Languages</div><div class="v">Python, R, SQL</div>
-      <div class="k">Cloud &amp; data</div><div class="v">Azure, ETL pipelines, dashboards, Excel</div>
+      <div class="k">Languages</div><div class="v">Python (Pandas, NumPy, matplotlib, scikit-learn), R, SQL</div>
+      <div class="k">Cloud &amp; data</div><div class="v">Azure DevOps, Data Factory, Pipelines, Blob Storage, CI/CD, Git, ETL, dashboards</div>
+      <div class="k">Methods</div><div class="v">Regression, time series, hypothesis testing, optimization</div>
       <div class="k">Certification</div><div class="v">Bloomberg Market Concepts</div>
       <div class="k">Spoken</div><div class="v">English and French</div>
     </div>
-  </section>
-
-  <section id="about" aria-labelledby="about-heading">
-    <h2 id="about-heading">About</h2>
-    <p style="font-size: 15.5px;">I grew up in France and transferred to UNC Chapel Hill from UNC Wilmington's Honors College. Outside of class and work I play golf to a 4 handicap, and I'd argue a four-hour round with a stranger is the best networking practice there is.</p>
   </section>
 
 </main>
@@ -263,9 +290,12 @@
 <footer id="contact">
   <div class="wrap">
     <h2 id="contact-heading">Contact</h2>
-    <p>Chapel Hill, NC · Available starting summer 2027</p>
-    <p><a class="item-link" href="mailto:sean.helaili@gmail.com">sean.helaili@gmail.com</a></p>
-    <!-- Optional: add Sean's confirmed LinkedIn and GitHub profile links here. -->
+    <p>Open to relocation · Available starting summer 2027</p>
+    <p><a class="item-link" href="mailto:helai@unc.edu">helai@unc.edu</a></p>
+    <p>
+      <a class="item-link" href="https://www.linkedin.com/in/sean-helaili">LinkedIn <span aria-hidden="true">↗</span></a> ·
+      <a class="item-link" href="https://github.com/Shub-bot">GitHub <span aria-hidden="true">↗</span></a>
+    </p>
   </div>
 </footer>
 
